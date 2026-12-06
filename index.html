@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>學習教練</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
 <style>
 html[data-theme="zh-Hant"]{--accent:#1D3A8A;--accent2:#C8202F;--ink:#14213D;--bg:#F4F6FB;--line:#E1E6F0}
 html[data-theme="en"]{--accent:#26336B;--accent2:#B22234;--ink:#131A33;--bg:#F5F6FA;--line:#E2E5EE}
@@ -178,6 +178,171 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 .seg.on small{color:var(--accent);font-weight:600}
 .pb.ok .seg i{background:#1F9D63}.pb.ok .seg small{color:#1F9D63}
 @media (max-width:1180px){.prog{order:4;width:100%}}
+
+.pgo{font:inherit;font-size:12px;font-weight:700;color:#fff;background:#1F9D63;border:0;border-radius:99px;padding:4px 12px;cursor:pointer;white-space:nowrap;animation:glow 2s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(31,157,99,.45)}60%{box-shadow:0 0 0 7px rgba(31,157,99,0)}}
+.ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:color-mix(in srgb,var(--ink) 58%,transparent);backdrop-filter:blur(6px);animation:fade .25s both}
+.ov[hidden]{display:none}
+.ovc{position:relative;width:min(660px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:24px;padding:34px 34px 28px;box-shadow:0 40px 90px -30px rgba(0,0,0,.55);animation:pop .45s cubic-bezier(.2,1.3,.4,1) both}
+.ovc:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.ovb1{width:56px;height:56px;border-radius:16px;background:var(--accent);display:grid;place-items:center;margin-bottom:16px;box-shadow:0 14px 26px -12px var(--accent)}
+.ovc h2{font-size:26px;font-weight:800;line-height:1.3}
+.ovc .sub{color:var(--mut);margin-top:8px;font-size:15px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 14px}
+.stat{background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.stat small{display:block;font-size:11.5px;color:var(--mut);font-weight:600}
+.stat b{display:block;margin-top:4px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quote{margin:18px 0 8px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--tint);border-radius:0 12px 12px 0;font-size:15px;line-height:1.7;font-weight:600}
+.honest{font-size:13px;color:var(--mut);line-height:1.7}
+.tips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tips span{font-size:12.5px;border:1px solid var(--line);border-radius:99px;padding:6px 12px}
+.tips span:before{content:"✓ ";color:var(--accent);font-weight:700}
+.ovbtn{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.ovbtn .copy{height:44px;font-size:14.5px;padding:0 22px;flex:1}
+.ovbtn .ghost{height:44px;padding:0 18px}
+.x{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;border:0;background:var(--tint);cursor:pointer;font-size:20px;line-height:1;color:var(--mut)}
+#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (max-width:520px){.ovc{padding:28px 20px 22px}.ovc h2{font-size:22px}.stats{grid-template-columns:1fr}}
+
+.logo{cursor:pointer}
+
+/* ===== Private Suite · luxury layer ===== */
+html{--serif:"Cormorant Garamond","Noto Serif TC","Songti TC","PMingLiU",serif}
+html[lang=ja]{--serif:"Cormorant Garamond","Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
+html[data-theme="zh-Hant"]{--accent:#16264F;--accent2:#9E1B2F;--ink:#15171D}
+html[data-theme="en"]{--accent:#1B2850;--accent2:#8C1D2C;--ink:#15171D}
+html[data-theme="ja"]{--accent:#8E1B2D;--accent2:#1E1E1E;--ink:#17141A}
+html[data-theme="es"]{--accent:#7A1620;--accent2:#C79B2C;--ink:#1A1412}
+html[data-theme="fr"]{--accent:#14305C;--accent2:#8F2230;--ink:#14171F}
+html[data-theme]{--bg:#F4F1EA;--line:#E4DBC8}
+body{--gold:#B08D57;--gold-l:#E9D8AE;--gold-d:#8A6B3A;--paper:#FFFDF8;--mut:#7A7464;
+ --tint:color-mix(in srgb,var(--accent) 4%,#FBF8F1);--tint2:color-mix(in srgb,var(--gold) 22%,#fff);
+ background:radial-gradient(900px 420px at 15% -12%,rgba(176,141,87,.17),transparent 62%),radial-gradient(800px 420px at 100% 0,color-mix(in srgb,var(--accent) 7%,transparent),transparent 60%),var(--bg);font-variant-numeric:lining-nums}
+::selection{background:var(--gold-l);color:#1b1405}
+.top h1{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.08em}
+.logo{border-radius:10px;background:var(--accent);box-shadow:inset 0 0 0 1px var(--gold),0 12px 24px -12px var(--accent)}
+.logo svg{stroke:var(--gold-l)}
+.langs{background:var(--paper);border-radius:10px}
+.lg{border-radius:7px}.lg.on{background:var(--accent);color:var(--gold-l)}
+.pt b{font-family:var(--serif);font-size:15px;letter-spacing:.04em}
+.seg i{height:3px}.seg.on i,.pb.ok .seg i{background:var(--gold)}
+.seg.on small,.pb.ok .seg small{color:var(--gold-d)}
+.pgo{background:var(--accent);color:var(--gold-l);box-shadow:inset 0 0 0 1px var(--gold);animation:glow2 2.2s ease-in-out infinite}
+@keyframes glow2{0%,100%{filter:none}50%{filter:brightness(1.25)}}
+.card{background:var(--paper);border-radius:12px;box-shadow:inset 0 1px 0 #fff,0 26px 54px -36px rgba(40,30,10,.38)}
+.ch{padding:13px 20px}
+.ch h2{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.05em}
+.num{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--gold);letter-spacing:.1em}
+label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.chk{text-transform:none;font-size:12.5px}
+input[type=text]{background:#FFFEFB;border-radius:8px}
+input[type=text]:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,141,87,.2)}
+.chips button{background:var(--paper);border-radius:8px}
+.chips button:hover{border-color:var(--gold)}
+.chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--gold-l)}
+.ghost{background:transparent;border-radius:8px}.ghost:hover{border-color:var(--gold);background:var(--tint)}
+.copy{background:var(--accent);color:var(--gold-l);border-radius:9px;box-shadow:inset 0 0 0 1px var(--gold),0 12px 22px -12px var(--accent)}
+input[type=range]{height:2px;background:linear-gradient(90deg,var(--gold) var(--p,10%),var(--line) var(--p,10%))}
+input[type=range]::-webkit-slider-thumb{border:2px solid var(--gold);box-shadow:0 3px 8px rgba(40,30,10,.25)}
+input[type=range]::-moz-range-thumb{border:2px solid var(--gold)}
+.val{font-family:var(--serif);font-size:15px;font-weight:700}
+.road i{height:4px}
+.road span:nth-child(2) i{background:var(--gold)}
+.road span:nth-child(3) i{background:color-mix(in srgb,var(--gold) 38%,#fff)}
+.road em{font-family:var(--serif);font-size:15px}
+.card.dark{background:linear-gradient(160deg,#141826,#0A0C13);border:1px solid rgba(176,141,87,.38);box-shadow:0 30px 60px -34px #000}
+.dark .ch,.dark .foot{border-color:rgba(176,141,87,.26)}
+.dark .ch h2{color:#F6EDD8}.dark .num{color:var(--gold-l)}
+.dark .prompt{color:#D9D4C7}
+.dark .prompt .h{color:var(--gold-l);font-family:var(--serif);font-size:16px;letter-spacing:.08em}
+.dark .prompt mark{background:rgba(176,141,87,.2);box-shadow:inset 0 -1px 0 var(--gold);color:#FFF3D6}
+.dark .copy{background:linear-gradient(135deg,#EBDAB0,#B08D57);color:#1B1507;box-shadow:none;font-weight:700}
+.aib{background:var(--paper);border-radius:9px}
+.aib:hover{border-color:var(--gold);box-shadow:0 14px 26px -20px var(--gold)}
+.aib .op{color:var(--gold-d)}
+.ov{background:rgba(10,12,20,.64)}
+.ovc{background:var(--paper);border-radius:14px;box-shadow:inset 0 0 0 1px var(--line),0 40px 90px -30px rgba(0,0,0,.65)}
+.ovc:before{height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.ovb1{background:var(--accent);border-radius:12px;box-shadow:inset 0 0 0 1px var(--gold)}
+.ovb1 svg{stroke:var(--gold-l)}
+.ovc h2{font-family:var(--serif);font-size:31px;font-weight:700;letter-spacing:.02em}
+.stat b{font-family:var(--serif);font-size:18px}
+.quote{border-left-color:var(--gold);font-family:var(--serif);font-size:17px}
+.tips span:before{color:var(--gold)}
+.x{background:var(--tint)}
+/* home */
+
+/* ===== v12: larger type, home line-art, responsive fixes ===== */
+body{font-size:15px}
+label{font-size:12.5px;letter-spacing:.06em}
+input[type=text]{height:42px;font-size:15px}
+.chips button{height:32px;padding:0 13px;font-size:13.5px}
+.ghost{height:32px;font-size:13.5px;padding:0 13px}
+.copy{height:36px;font-size:14px;padding:0 17px}
+.ch{padding:14px 20px}
+.ch h2{font-size:18px}.ch small{font-size:13px}.num{font-size:17px}
+.val{font-size:16px}
+.road small{font-size:12px}.road em{font-size:16px}
+.prompt{font-size:14.5px;line-height:1.9}
+.dark .prompt .h{font-size:17px}
+.foot{font-size:12.5px}
+.pt{font-size:13px}.pt b{font-size:16px}.seg small{font-size:12px}.pgo{font-size:13px}
+.lg{font-size:13.5px}
+.aib{height:48px}.aib b{font-size:14.5px}.aib .ico{width:32px;height:32px}
+.sinfo p{font-size:13px}.sinfo input{font-size:13px;height:36px}.srow .ghost{font-size:13px;height:32px}
+.chk{font-size:14px}
+.stat small{font-size:12.5px}.honest{font-size:14px}.tips span{font-size:13.5px}
+@media (max-height:700px){.aib{height:42px}.chips button{height:30px;font-size:13px}input[type=text]{height:38px}.ch{padding:10px 20px}}
+/* header / language bars: scoped so home and app do not interfere */
+@media (max-width:1180px){
+ .top{flex-wrap:wrap;row-gap:10px}
+ .top>div:nth-child(2){order:0;flex:1;min-width:0}
+ .top .langs{order:1;width:auto;margin:0}
+ .top .lg{flex:none}.top .lg span{display:inline}
+ .prog{order:2;width:100%}
+ .form .ch{flex-wrap:nowrap}.form .ch h2{flex:1;min-width:0}
+}
+@media (max-width:640px){
+ .top .langs{order:3;width:100%}.top .lg{flex:1;justify-content:center}.top .lg span{display:none}
+ .form .ch{flex-wrap:wrap;row-gap:8px}.form .ch h2{flex:1 0 calc(100% - 50px)}
+}
+/* home: line art + motion */
+
+/* ===== Welcome: calm, large, high-contrast ===== */
+.home{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;padding:22px 40px 32px;overflow:auto;background:radial-gradient(900px 460px at 50% -8%,rgba(176,141,87,.15),transparent 66%),var(--bg);color:var(--ink);transition:opacity .5s,transform .5s}
+.home[hidden]{display:none}
+.home.out{opacity:0;transform:translateY(-20px);pointer-events:none}
+.wtop{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1120px;width:100%;margin:0 auto}
+.wbrand{display:flex;align-items:center;gap:14px}
+.wbrand b{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+.wlang{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.wlang .lg{height:44px;padding:0 15px;gap:10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:16px;font-weight:500}
+.wlang .lg svg{width:26px;height:17px}
+.wlang .lg span{display:inline;white-space:nowrap}.wlang .lg{white-space:nowrap}
+.wlang .lg:hover{border-color:var(--gold);background:var(--paper)}
+.wlang .lg.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.wmain{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;max-width:880px;width:100%;margin:0 auto;padding:28px 0}
+.weyebrow{font-size:16px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d)}
+.home h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,6vw,76px);line-height:1.2;letter-spacing:.01em;margin:16px 0 0;text-wrap:balance;color:var(--ink)}
+.wrule{width:72px;height:2px;border-radius:2px;background:var(--gold);margin:26px auto 22px}
+.wsub{font-size:clamp(18px,1.9vw,22px);line-height:1.85;color:#4A463C;max-width:700px}
+.wgo{margin-top:34px;height:64px;padding:0 60px;border:0;border-radius:14px;background:var(--accent);color:#fff;font:inherit;font-size:21px;font-weight:700;letter-spacing:.06em;cursor:pointer;box-shadow:0 18px 34px -18px var(--accent);transition:transform .2s,box-shadow .2s}
+.wgo:hover{transform:translateY(-2px);box-shadow:0 24px 40px -18px var(--accent)}
+.wnote{margin-top:14px;font-size:16px;color:var(--mut)}
+.wmain>*{animation:wfade .8s cubic-bezier(.2,.7,.2,1) both}
+.wmain>:nth-child(2){animation-delay:.08s}.wmain>:nth-child(3){animation-delay:.14s}.wmain>:nth-child(4){animation-delay:.2s}.wmain>:nth-child(5){animation-delay:.28s}.wmain>:nth-child(6){animation-delay:.34s}
+@keyframes wfade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.wsteps{list-style:none;padding:0;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);max-width:1120px;width:100%;border-top:1px solid var(--line)}
+.wsteps li{padding:22px 28px 0;display:flex;gap:16px;align-items:flex-start}
+.wsteps li+li{border-left:1px solid var(--line)}
+.wsteps b{font-family:var(--serif);font-size:38px;line-height:1;color:var(--gold)}
+.wsteps h3{font-size:19px;font-weight:700;margin-bottom:4px}
+.wsteps p{font-size:16px;line-height:1.6;color:#5A5648}
+@media (max-height:720px){.home h1{font-size:clamp(32px,4.4vw,52px)}.wrule{margin:18px auto 16px}.wsub{line-height:1.7}.wgo{margin-top:24px;height:58px}.wnote{margin-top:10px}.wmain{padding:14px 0}.wsteps li{padding-top:14px}.wsteps b{font-size:32px}}
+@media (max-width:760px){.home{padding:16px 20px 24px}.home h1{font-size:clamp(34px,9vw,46px)}.wsteps{grid-template-columns:1fr}.wsteps li{padding:16px 4px}.wsteps li+li{border-left:0;border-top:1px solid var(--line)}.wlang{justify-content:flex-start}.wlang .lg{height:42px;padding:0 12px;font-size:15px}.wgo{width:100%;padding:0}}
+@media (prefers-reduced-motion:reduce){.wmain>*{animation:none}}
 </style>
 </head>
 <body>
@@ -187,7 +352,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
     <div><h1 id="brand"></h1><p id="sub"></p></div>
     <div class="sp"></div>
     <div class="langs" id="langs" role="group" aria-label="Language"></div>
-    <div class="prog" id="prog" aria-live="polite"><div class="pt"><b id="pn"></b><span id="ps"></span></div><div class="pb" id="pb"></div></div>
+    <div class="prog" id="prog" aria-live="polite"><div class="pt"><b id="pn"></b><span id="ps"></span><button class="pgo" id="pgo" type="button" hidden></button></div><div class="pb" id="pb"></div></div>
   </header>
 
   <main class="studio">
@@ -229,6 +394,35 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
       </section>
     </aside>
   </main>
+</div>
+<section class="home" id="home" aria-label="Welcome">
+  <header class="wtop">
+    <div class="wbrand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/></svg></div><b id="hbrand"></b></div>
+    <div class="wlang" id="hlangs" role="group" aria-label="Language"></div>
+  </header>
+  <main class="wmain">
+    <p class="weyebrow" id="hey"></p>
+    <h1 id="hh"></h1>
+    <span class="wrule"></span>
+    <p class="wsub" id="hp"></p>
+    <button class="wgo" id="hgo" type="button"></button>
+    <p class="wnote" id="hnote"></p>
+  </main>
+  <ol class="wsteps" id="hsteps"></ol>
+</section>
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovt">
+  <div class="ovc">
+    <button class="x" id="ovx" type="button" aria-label="Close">×</button>
+    <div class="ovb1"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></div>
+    <h2 id="ovt"></h2><p class="sub" id="ovs"></p>
+    <div class="stats" id="ovst"></div>
+    <div class="road" id="ovroad"></div>
+    <p class="quote" id="ovq"></p>
+    <p class="honest" id="ovh"></p>
+    <div class="tips" id="ovtips"></div>
+    <div class="ovbtn"><button class="copy" id="ovgo" type="button"></button><button class="ghost" id="ovback" type="button"></button></div>
+  </div>
+  <canvas id="cf"></canvas>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -330,9 +524,62 @@ function renderProg(dn){
   const p=PL[cur],g=PG[cur],n=dn.filter(Boolean).length,miss=p.filter((_,i)=>!dn[i]);
   $("pn").textContent=g.n.replace("{n}",n);
   $("ps").textContent=n===5?g.d:g.l.replace("{m}",miss.join(T[cur].sep));
-  $("pb").classList.toggle("ok",n===5);
+  $("pb").classList.toggle("ok",n===5);$("ps").hidden=n===5;$("pgo").hidden=n!==5;$("pgo").textContent=Z[cur].pgo;
   [...$("pb").children].forEach((b,i)=>{b.classList.toggle("on",dn[i]);b.querySelector("small").textContent=(dn[i]?"✓ ":"")+p[i];});
 }
+
+const Z={
+"zh-Hant":{pgo:"查看我的學習計畫 →",ot:"你已經踏出最難的第一步！",os:"學習計畫準備好了，我們一起把「{t}」學會。",st:["學習主題","每週投入","預估總時數"],lvq:["從零開始完全沒問題，每個高手都從第一堂課開始。","有基礎就是優勢，我們把它補完整、再往上推一層。","已經走到中段了，接下來靠刻意練習拉開差距。","進階階段進步會變慢，但每一點都很有價值，我們專攻細節。"],hon:"誠實說：約 {n} 小時可以建立紮實的基礎，但要熟練，還需要持續練習與定期複習。",tips:["每次只學一個重點","答錯是進步的訊號","隔天花 5 分鐘複習"],go:"複製提示詞，開始學習",back:"回去調整"},
+en:{pgo:"See my learning plan →",ot:"You’ve taken the hardest first step!",os:"Your plan is ready — let’s master “{t}” together.",st:["Topic","Per week","Total time"],lvq:["Starting from zero is perfectly fine — every expert began with lesson one.","Having some basics is an advantage; let’s fill the gaps and level up.","You’re halfway there; deliberate practice will set you apart now.","Progress slows at the advanced stage, but every gain counts — we’ll go after the details."],hon:"To be honest: about {n} hours builds a solid foundation, but mastery takes continued practice and regular review.",tips:["One key point at a time","Wrong answers mean you’re learning","Review for 5 minutes tomorrow"],go:"Copy prompt & start learning",back:"Go back and adjust"},
+ja:{pgo:"学習プランを見る →",ot:"いちばん難しい最初の一歩を踏み出しました！",os:"学習プランができました。「{t}」を一緒に身につけましょう。",st:["学習テーマ","週あたり","合計時間"],lvq:["ゼロからでまったく問題ありません。どんな達人も最初の一回目から始まりました。","基礎があるのは強みです。抜けを埋めて、もう一段上へ進みましょう。","もう半分まで来ています。これからは意識的な練習が差を生みます。","上級では伸びが緩やかになりますが、一つひとつが貴重です。細部を磨きましょう。"],hon:"正直にお伝えすると、約{n}時間で確かな土台は作れますが、使いこなすには継続的な練習と定期的な復習が必要です。",tips:["一度に1つのポイントだけ","間違いは成長のサイン","明日5分だけ復習する"],go:"プロンプトをコピーして学習を始める",back:"戻って調整する"},
+es:{pgo:"Ver mi plan de estudio →",ot:"¡Has dado el primer paso, el más difícil!",os:"Tu plan está listo: vamos a dominar «{t}» juntos.",st:["Tema","Por semana","Tiempo total"],lvq:["Empezar de cero está perfecto: todo experto comenzó con la primera lección.","Tener una base es una ventaja; completémosla y subamos un nivel.","Ya estás a mitad de camino; la práctica deliberada marcará la diferencia.","En el nivel avanzado se avanza más despacio, pero cada mejora cuenta: iremos a los detalles."],hon:"Siendo honestos: unas {n} horas permiten construir una base sólida, pero dominar el tema requiere práctica continua y repasos regulares.",tips:["Un punto clave cada vez","Equivocarse es señal de que aprendes","Repasa 5 minutos mañana"],go:"Copiar el prompt y empezar",back:"Volver y ajustar"},
+fr:{pgo:"Voir mon plan d’étude →",ot:"Vous avez fait le premier pas, le plus difficile !",os:"Votre plan est prêt : maîtrisons « {t} » ensemble.",st:["Sujet","Par semaine","Temps total"],lvq:["Partir de zéro, c’est très bien : tout expert a commencé par une première leçon.","Avoir des bases est un atout ; comblons les lacunes et montons d’un cran.","Vous êtes à mi-chemin ; la pratique délibérée fera la différence.","Au niveau avancé, la progression ralentit, mais chaque gain compte : nous viserons les détails."],hon:"Soyons honnêtes : environ {n} heures permettent de bâtir de solides bases, mais la maîtrise demande une pratique continue et des révisions régulières.",tips:["Un seul point clé à la fois","Une erreur est un signe de progrès","Révisez 5 minutes demain"],go:"Copier le prompt et commencer",back:"Revenir et ajuster"}};
+const escH=a=>a.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const c=$("cf"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  const cs=getComputedStyle(document.documentElement);
+  const col=[cs.getPropertyValue("--accent"),cs.getPropertyValue("--accent2"),"#F5C542","#FFFFFF"].map(a=>a.trim());
+  const ps=Array.from({length:110},()=>({x:innerWidth/2+(Math.random()-.5)*240,y:innerHeight*.4,vx:(Math.random()-.5)*13,vy:-Math.random()*11-3,r:Math.random()*4+3,c:col[Math.random()*4|0],a:Math.random()*6,va:(Math.random()-.5)*.3}));
+  let f=0;
+  (function step(){
+    x.clearRect(0,0,c.width,c.height);
+    ps.forEach(p=>{p.vy+=.28;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-f/150);x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore();});
+    if(++f<160&&!$("ov").hidden)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height);
+  })();
+}
+function openOv(){
+  const z=Z[cur],t=$("topic").value.trim(),v=[t,fmtH(st.hrs),"≈ "+st.hrs*st.wks+" h"];
+  $("ovt").textContent=z.ot;$("ovs").textContent=z.os.replace("{t}",t);
+  $("ovst").innerHTML=z.st.map((a,i)=>'<div class="stat"><small>'+a+'</small><b>'+escH(v[i])+'</b></div>').join("");
+  $("ovroad").innerHTML=$("road").innerHTML;
+  $("ovq").textContent=z.lvq[st.level];$("ovh").textContent=z.hon.replace("{n}",st.hrs*st.wks);
+  $("ovtips").innerHTML=z.tips.map(a=>"<span>"+a+"</span>").join("");
+  $("ovgo").textContent=z.go;$("ovback").textContent=z.back;
+  $("ov").hidden=false;confetti();$("ovgo").focus();
+}
+function closeOv(){$("ov").hidden=true;$("pgo").focus();}
+$("pgo").onclick=openOv;$("ovx").onclick=closeOv;$("ovback").onclick=closeOv;
+$("ov").addEventListener("click",e=>{if(e.target===$("ov"))closeOv();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ov").hidden)closeOv();});
+$("ovgo").onclick=async()=>{await copyPrompt();$("ov").hidden=true;};
+
+const H={
+"zh-Hant":{ey:"AI 學習教練",h:"把一個主題，真正學會。",hp:"告訴教練你想學什麼，它會幫你規劃學習路徑，並用生活中的比喻，慢慢把每個重點講清楚。",go:"開始使用",note:"約 1 分鐘就能設定完成",s:[["告訴我想學什麼","填寫主題、程度和可用時間"],["複製專屬提示詞","畫面會即時為你準備好"],["貼到你的 AI","ChatGPT、Gemini、Claude 等都可以"]]},
+en:{ey:"AI Learning Coach",h:"Don’t just get answers. Truly learn.",hp:"Tell your coach what you want to learn. It plans the path and explains each idea in everyday terms.",go:"Get started",note:"Takes about a minute to set up",s:[["Tell us what to learn","Your topic, level and available time"],["Copy your prompt","It is prepared for you instantly"],["Paste it into your AI","ChatGPT, Gemini, Claude and more"]]},
+ja:{ey:"AI学習コーチ",h:"答えだけでなく、本当に身につく。",hp:"学びたいことを伝えるだけ。コーチが計画を立て、身近なたとえでやさしく説明します。",go:"はじめる",note:"設定は約1分で完了します",s:[["学びたいことを伝える","テーマ・レベル・使える時間"],["専用プロンプトをコピー","すぐに用意されます"],["お使いのAIに貼り付け","ChatGPT、Gemini、Claudeなど"]]},
+es:{ey:"Coach de aprendizaje con IA",h:"No solo respuestas: aprende de verdad.",hp:"Dile a tu coach qué quieres aprender. Planifica el camino y explica cada idea con ejemplos cotidianos.",go:"Empezar",note:"Se configura en aproximadamente un minuto",s:[["Cuéntanos qué aprender","Tema, nivel y tiempo disponible"],["Copia tu prompt","Se prepara al instante"],["Pégalo en tu IA","ChatGPT, Gemini, Claude y más"]]},
+fr:{ey:"Coach d’apprentissage IA",h:"Pas seulement des réponses : apprenez vraiment.",hp:"Dites à votre coach ce que vous voulez apprendre. Il planifie le parcours et explique chaque idée avec des mots simples.",go:"Commencer",note:"Prêt en environ une minute",s:[["Dites ce que vous voulez apprendre","Sujet, niveau et temps disponible"],["Copiez votre prompt","Il est prêt instantanément"],["Collez-le dans votre IA","ChatGPT, Gemini, Claude et plus"]]}};
+function homeText(){
+  const h=H[cur];
+  set("hbrand",T[cur].brand);set("hey",h.ey);set("hh",h.h);set("hp",h.hp);set("hgo",h.go);set("hnote",h.note);
+  $("hsteps").innerHTML=h.s.map((a,i)=>'<li><b>'+(i+1)+'</b><div><h3>'+a[0]+'</h3><p>'+a[1]+'</p></div></li>').join("");
+}
+const appEl=document.querySelector(".app");appEl.inert=true;
+function startApp(){const hm=$("home");hm.classList.add("out");appEl.inert=false;setTimeout(()=>{hm.hidden=true;},450);}
+function showHome(){const hm=$("home");hm.hidden=false;appEl.inert=true;requestAnimationFrame(()=>{hm.classList.remove("out");$("hgo").focus();});}
+$("hgo").onclick=startApp;
+const lg=document.querySelector(".top .logo");lg.setAttribute("role","button");lg.setAttribute("tabindex","0");lg.onclick=showHome;lg.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showHome();}};
 const set=(id,a)=>{const e=$(id);if(e)e.textContent=a;};
 function apply(){
   const t=T[cur],x=X[cur];
@@ -346,7 +593,7 @@ function apply(){
   document.querySelectorAll(".aib .op>span").forEach(e=>e.textContent=t.open);
   set("stitle",x.sh.t);$("surl").placeholder=x.sh.ph;set("scopy",x.sh.copy);set("sdl",x.sh.dl);
   document.querySelectorAll(".lg").forEach(b=>b.classList.toggle("on",b.dataset.l===cur));
-  shareQR();render();
+  shareQR();render();homeText();
 }
 const pick=(id,fn)=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;fn(+b.dataset.i);drawChips();render();});
 pick("level",i=>st.level=st.level===i?-1:i);
@@ -361,11 +608,11 @@ $("reset").onclick=()=>{["topic","note"].forEach(i=>$(i).value="");$("mat").chec
 $("demo").onclick=()=>{const d=T[cur].dv;$("topic").value=d[0];st.hrs=5;st.wks=12;["hours","deadline"].forEach((id,i)=>{setRange(id,[5,12][i]);$(id).classList.remove("idle");});st.level=1;st.goal=1;st.sty=new Set([0,2]);st.ses=45;apply();};
 
 /* 語言切換（國旗） */
-LANGS.forEach(([l,short,full])=>{
+["langs","hlangs"].forEach(cid=>LANGS.forEach(([l,short,full])=>{
   const b=document.createElement("button");b.type="button";b.className="lg";b.dataset.l=l;b.title=full;
-  b.innerHTML='<svg viewBox="0 0 30 20">'+FLAGS[l]+'</svg><span>'+short+'</span>';
-  b.onclick=()=>{cur=l;apply();};$("langs").appendChild(b);
-});
+  b.innerHTML='<svg viewBox="0 0 30 20">'+FLAGS[l]+'</svg><span>'+(cid==="hlangs"?full:short)+'</span>';
+  b.onclick=()=>{cur=l;apply();};$(cid).appendChild(b);
+}));
 
 function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1800);}
 async function copyText(text){try{await navigator.clipboard.writeText(text);}catch(e){const a=document.createElement("textarea");a.value=text;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(_){}a.remove();}}
