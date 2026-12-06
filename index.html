@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>學習教練</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+html[data-theme="zh-Hant"]{--accent:#1D3A8A;--accent2:#C8202F;--ink:#14213D;--bg:#F4F6FB;--line:#E1E6F0}
+html[data-theme="en"]{--accent:#26336B;--accent2:#B22234;--ink:#131A33;--bg:#F5F6FA;--line:#E2E5EE}
+html[data-theme="ja"]{--accent:#BC002D;--accent2:#3A3A3A;--ink:#1F1B1C;--bg:#FAF7F7;--line:#ECE5E6}
+html[data-theme="es"]{--accent:#AA151B;--accent2:#E0A800;--ink:#2A1A18;--bg:#FBF8F2;--line:#EDE5D6}
+html[data-theme="fr"]{--accent:#0055A4;--accent2:#E03C31;--ink:#0F2340;--bg:#F4F7FC;--line:#DFE6F1}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{--tint:color-mix(in srgb,var(--accent) 6%,#fff);--tint2:color-mix(in srgb,var(--accent) 14%,#fff);--mut:color-mix(in srgb,var(--ink) 55%,#fff);
+ font-family:"Inter","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);font-size:14px;overflow:hidden;-webkit-font-smoothing:antialiased;
+ background:radial-gradient(900px 420px at 12% -12%,color-mix(in srgb,var(--accent) 11%,transparent),transparent 62%),radial-gradient(700px 380px at 100% 0,color-mix(in srgb,var(--accent2) 8%,transparent),transparent 60%),var(--bg);transition:background-color .4s}
+html[lang=ja] body{font-family:"Inter","Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif}
+.app{height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;padding:14px 24px 18px;max-width:1720px;margin:0 auto}
+.top{display:flex;align-items:center;gap:14px;height:52px}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--accent);display:grid;place-items:center;box-shadow:0 8px 18px -8px var(--accent)}
+.logo svg{width:20px;height:20px}
+.top h1{font-size:19px;font-weight:700;letter-spacing:.02em}
+.top p{font-size:12px;color:var(--mut);margin-top:2px}
+.sp{flex:1}
+.lang{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:0 8px 0 11px;height:36px}
+#flag{width:24px;height:16px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12);flex:none}
+.lang select{appearance:none;-webkit-appearance:none;border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%238a93a6' stroke-width='1.6'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") right center no-repeat;font:inherit;font-weight:600;color:var(--ink);padding:0 18px 0 0;cursor:pointer;outline:none}
+.ring{position:relative;width:38px;height:38px}
+.ring svg{width:38px;height:38px;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:700}
+#rg stop:first-child{stop-color:var(--accent)}#rg stop:last-child{stop-color:var(--accent2)}
+.ring circle:first-child{stroke:var(--line)}
+.cols{display:grid;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:12px;min-height:0}
+.low{display:grid;grid-template-columns:minmax(0,1fr) clamp(520px,44vw,690px);gap:12px;min-height:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 18px 40px -26px rgba(16,24,40,.22);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.ch{padding:11px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.num{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--accent)}
+.ch h2{font-size:14.5px;font-weight:650}
+.ch small{margin-left:auto;font-size:12px;color:var(--mut)}
+.cb{padding:14px 18px;overflow:auto;flex:1;min-height:0}
+label{display:block;font-size:11.5px;font-weight:600;color:var(--mut);letter-spacing:.03em;margin:0 0 6px}
+label i{display:none}
+input[type=text]{width:100%;height:38px;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 12px;outline:none;transition:.15s}
+input::placeholder{color:#A8B0C0}
+input[type=text]:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--tint2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:12.5px;height:32px;padding:0 13px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:99px;cursor:pointer;transition:.15s}
+.chips button:hover{border-color:var(--accent)}
+.chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.ghost{font:inherit;font-size:12.5px;height:30px;padding:0 12px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.ghost:hover{background:var(--tint);border-color:var(--accent)}
+.copy{font:inherit;font-weight:600;font-size:13px;height:32px;padding:0 15px;color:#fff;background:var(--accent);border:0;border-radius:9px;cursor:pointer;box-shadow:0 8px 16px -8px var(--accent)}
+.copy:hover{filter:brightness(1.12)}
+.fbody{padding:14px 18px 16px}
+.fgrid{display:grid;grid-template-columns:1.25fr 1.5fr 1fr 1.35fr;gap:22px;align-items:start}
+.pl{display:flex;align-items:center;gap:8px}
+.pl label{margin:0}
+.val{margin-left:auto;font-weight:700;font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:9px;background:linear-gradient(90deg,var(--accent) var(--p,10%),var(--line) var(--p,10%));outline:none;margin:9px 0 12px;padding:0;border:0;transition:opacity .2s}
+input[type=range]:last-child{margin-bottom:0}
+input[type=range].idle{opacity:.5}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--accent);box-shadow:0 2px 6px rgba(16,24,40,.25);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--accent);cursor:pointer}
+.f2{display:grid;grid-template-columns:1fr 1.2fr auto;gap:22px;align-items:center;margin-top:14px}
+.chk{display:flex;gap:8px;align-items:center;font-size:12.5px;font-weight:500;color:var(--ink);letter-spacing:0;margin:0;cursor:pointer}
+.chk input{width:16px;height:16px;accent-color:var(--accent)}
+.road{display:flex;align-items:flex-start;gap:4px;min-width:0;min-height:36px}
+.road span{display:block;min-width:0}
+.road i{display:block;height:8px;border-radius:8px;margin-top:5px;animation:grow .5s both}
+.road span:nth-child(1) i{background:var(--accent)}
+.road span:nth-child(2) i{background:var(--accent2)}
+.road span:nth-child(3) i{background:color-mix(in srgb,var(--accent) 35%,#fff)}
+.road small{display:block;margin-top:5px;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.road em{font-style:normal;font-weight:700;font-size:13px;margin-left:8px;white-space:nowrap}
+.road.empty{align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:10px;font-size:12px;color:var(--mut);height:38px}
+.prompt{font-size:13.5px;line-height:1.85;white-space:pre-wrap;word-break:break-word;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:16px 20px;color:color-mix(in srgb,var(--ink) 88%,#fff)}
+.prompt mark{background:color-mix(in srgb,var(--accent) 15%,#fff);color:var(--ink);border-radius:5px;padding:1px 6px;font-weight:600}
+.prompt .h{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;letter-spacing:.05em;color:var(--accent)}
+.foot{padding:9px 18px;border-top:1px solid var(--line);color:var(--mut);font-size:12px;display:flex;justify-content:space-between}
+.aibox{display:grid!important;grid-template-columns:repeat(4,1fr);grid-template-rows:minmax(0,1fr);gap:10px;overflow:hidden!important;padding:14px 16px!important}
+.ai{display:flex;flex-direction:column;gap:10px;padding:12px 10px;border:1px solid var(--line);border-radius:14px;background:var(--tint);min-height:0;transition:.2s}
+.ai:hover{border-color:var(--accent);box-shadow:0 14px 26px -18px var(--accent)}
+.id{display:flex;flex-direction:column;align-items:center;gap:7px;font-weight:650;font-size:13px}
+.ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#fff;border:1px solid var(--line)}
+.ico svg{width:21px;height:21px;color:#111}
+.qrw{flex:1;min-height:0;container-type:size;display:grid;place-items:center}
+.qr{width:min(100cqw,100cqh);height:min(100cqw,100cqh);background:#fff;border-radius:10px;padding:5px;border:1px solid var(--line);display:grid;place-items:center}
+.qr img,.qr canvas{width:100%!important;height:100%!important}
+.go{font:inherit;font-size:12.5px;font-weight:600;height:32px;width:100%;color:#fff;background:var(--accent);border:0;border-radius:9px;cursor:pointer}
+.go:hover{filter:brightness(1.12)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:.25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:9px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@keyframes grow{from{opacity:0;transform:scaleX(.6)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.top{animation:rise .5s both}.cols>.card{animation:rise .55s .06s both}.low .card:nth-child(1){animation:rise .55s .14s both}.low .card:nth-child(2){animation:rise .55s .22s both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (max-height:700px){.top{height:44px}.top p{display:none}.app{gap:10px;padding:10px 22px 14px}.cols,.low{gap:10px}.ch{padding:8px 18px}.fbody{padding:10px 18px 12px}.f2{margin-top:10px}.logo{width:34px;height:34px}}
+@media (max-width:1100px){body{overflow:auto}.app{height:auto}.low{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.f2{grid-template-columns:1fr}.aibox{grid-template-columns:1fr 1fr;grid-template-rows:none;min-height:520px}.prompt{max-height:420px;overflow:auto}}
+
+.studio{display:grid;grid-template-columns:clamp(430px,33vw,520px) minmax(0,1fr) clamp(320px,25vw,380px);gap:14px;min-height:0}
+.side{display:flex;flex-direction:column;gap:14px;min-height:0}
+.side .card{flex:none}
+.langs{display:flex;gap:2px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px}
+.lg{display:flex;align-items:center;gap:7px;height:30px;padding:0 10px;border:0;background:none;border-radius:9px;font:inherit;font-size:12.5px;font-weight:600;color:var(--mut);cursor:pointer;transition:.15s}
+.lg svg{width:20px;height:13px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.14);flex:none}
+.lg:hover{color:var(--ink);background:var(--tint)}
+.lg.on{background:var(--tint2);color:var(--ink)}
+.form .fbody{overflow:auto;flex:1;min-height:0}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.span2{grid-column:1/-1}
+.fg hr{grid-column:1/-1;border:0;height:1px;background:var(--line)}
+.fg label{margin:0 0 6px}.fg .pl label{margin:0}
+.chips button{height:28px;padding:0 11px;font-size:12px}
+.chk{grid-column:1/-1}
+.card.dark{background:var(--ink);border-color:transparent;color:#E8ECF7;box-shadow:0 24px 50px -28px var(--ink)}
+.dark .ch{border-color:rgba(255,255,255,.1)}.dark .ch h2{color:#fff}.dark .num{color:color-mix(in srgb,var(--accent) 35%,#fff)}
+.dark .ch small,.dark .foot{color:rgba(255,255,255,.52)}.dark .foot{border-color:rgba(255,255,255,.1)}
+.dark .prompt{background:transparent;border:0;padding:4px 6px;color:#D6DCEC}
+.dark .prompt mark{background:rgba(255,255,255,.13);color:#fff;box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--accent) 35%,#fff)}
+.dark .prompt .h{color:color-mix(in srgb,var(--accent) 35%,#fff)}
+.dark .copy{background:#fff;color:var(--ink);box-shadow:none}
+.dark ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2)}
+.ailist{display:flex;flex-direction:column;gap:8px;padding:14px 16px 16px}
+.aib{display:flex;align-items:center;gap:12px;width:100%;height:46px;padding:0 14px 0 7px;background:#fff;border:1px solid var(--line);border-radius:12px;font:inherit;color:var(--ink);cursor:pointer;text-align:left;transition:.15s}
+.aib:hover{border-color:var(--accent);box-shadow:0 12px 22px -16px var(--accent);transform:translateY(-1px)}
+.aib .ico{width:32px;height:32px;border-radius:9px}
+.aib b{font-weight:650;font-size:14px;flex:1}
+.aib .op{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--accent)}
+.aib .op svg{width:12px;height:12px}
+.share{display:flex;gap:14px;padding:14px 16px;align-items:center}
+.qbox{width:108px;height:108px;flex:none;border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px;display:grid;place-items:center;color:var(--mut);font-size:11px}
+.qbox.empty{border-style:dashed}
+.qbox canvas,.qbox img{width:100%!important;height:100%!important}
+.sinfo{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
+.sinfo p{font-size:12px;color:var(--mut);line-height:1.45}
+.sinfo input{height:34px;font-size:12px}
+.srow{display:flex;gap:6px}.srow .ghost{flex:1;padding:0 6px;font-size:12px;height:30px;white-space:nowrap}
+@media (max-width:1180px){body{overflow:auto}.app{height:auto}.studio{grid-template-columns:1fr}.prompt{max-height:420px;overflow:auto}.lg span{display:none}}
+@media (max-height:700px){.fg{gap:10px 16px}.form .fbody{padding:10px 16px}.aib{height:40px}.ailist{gap:6px;padding:10px 16px 12px}.share{padding:10px 16px}.side{gap:10px}.studio{gap:10px}}
+
+.top>div:nth-child(2){min-width:0}
+.top h1{white-space:nowrap}
+.top p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1180px){
+ .top{height:auto;flex-wrap:wrap;row-gap:10px;column-gap:12px}
+ .top>div:nth-child(2){order:1;flex:1}
+ .top p,.sp{display:none}
+ .ring{order:2}
+ .langs{order:3;width:100%}
+ .lg{flex:1;justify-content:center}
+}
+
+.ghost{white-space:nowrap}
+.rlab{font-size:12px;font-weight:600;color:var(--mut)}
+.form .ch{flex-wrap:wrap;row-gap:8px}
+.form .ch h2{flex:1;min-width:0}
+.ailist{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.aib{height:44px;padding:0 10px 0 6px;gap:8px}
+.aib .ico{width:30px;height:30px}
+.aib b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.aib .op>span{display:none}
+@media (max-height:700px){.aib{height:40px}}
+@media (max-width:1180px){.rlab{display:none}.form .ch h2{flex:1 0 calc(100% - 50px)}.form .ch .ghost:first-of-type{margin-left:auto}}
+
+.prog{width:clamp(300px,27vw,420px)}
+.pt{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:12px;margin-bottom:5px}
+.pt b{font-weight:700;white-space:nowrap}
+.pt span{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right;min-width:0}
+.pb{display:flex;gap:4px}
+.seg{flex:1;min-width:0;background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit}
+.seg i{display:block;height:6px;border-radius:6px;background:var(--line);transition:background .3s}
+.seg.on i{background:var(--accent)}
+.seg small{display:block;margin-top:4px;font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg.on small{color:var(--accent);font-weight:600}
+.pb.ok .seg i{background:#1F9D63}.pb.ok .seg small{color:#1F9D63}
+@media (max-width:1180px){.prog{order:4;width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/></svg></div>
+    <div><h1 id="brand"></h1><p id="sub"></p></div>
+    <div class="sp"></div>
+    <div class="langs" id="langs" role="group" aria-label="Language"></div>
+    <div class="prog" id="prog" aria-live="polite"><div class="pt"><b id="pn"></b><span id="ps"></span></div><div class="pb" id="pb"></div></div>
+  </header>
+
+  <main class="studio">
+    <section class="card form" aria-label="conditions">
+      <div class="ch"><span class="num">01</span><h2 id="ftitle"></h2><small></small><button class="ghost" id="demo" type="button"></button><button class="ghost" id="reset" type="button"></button></div>
+      <div class="fbody"><div class="fg">
+        <div class="span2"><label for="topic"><span id="lb0"></span></label><input type="text" id="topic"></div>
+        <div><label><span id="lb1"></span></label><div class="chips" id="level"></div></div>
+        <div><label><span id="lb2"></span></label><div class="chips" id="goal"></div></div>
+        <hr>
+        <div><div class="pl"><label><span id="lb3"></span></label><b class="val" id="hv"></b></div><input type="range" id="hours" class="idle" min="1" max="40" value="5"></div>
+        <div><div class="pl"><label><span id="lb4"></span></label><b class="val" id="dv"></b></div><input type="range" id="deadline" class="idle" min="1" max="52" value="12"></div>
+        <div class="span2 road" id="road"></div>
+        <hr>
+        <div><label><span id="lb5"></span></label><div class="chips" id="style"></div></div>
+        <div><label><span id="lb6"></span></label><div class="chips" id="sess"></div></div>
+        <div class="span2"><input type="text" id="note"></div>
+        <label class="chk"><input type="checkbox" id="mat"><span id="matT"></span></label>
+      </div></div>
+    </section>
+
+    <section class="card dark" aria-label="prompt">
+      <div class="ch"><span class="num">02</span><h2 id="ptitle"></h2><small id="yel"></small><button class="copy" id="copy" type="button"></button></div>
+      <div class="cb"><div class="prompt" id="prompt"></div></div>
+      <div class="foot"><span id="count"></span><span id="foot"></span></div>
+    </section>
+
+    <aside class="side">
+      <section class="card" aria-label="AI">
+        <div class="ch"><span class="num">03</span><h2 id="atitle"></h2><small id="ahint"></small></div>
+        <div class="ailist" id="ais"></div>
+      </section>
+      <section class="card" aria-label="share">
+        <div class="ch"><span class="num">04</span><h2 id="stitle"></h2></div>
+        <div class="share">
+          <div class="qbox empty" id="qbox"></div>
+          <div class="sinfo"><p id="sdesc"></p><input type="text" id="surl" inputmode="url"><div class="srow"><button class="ghost" id="scopy" type="button"></button><button class="ghost" id="sdl" type="button"></button></div></div>
+        </div>
+      </section>
+    </aside>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const T={
+"zh-Hant":{brand:"學習教練",sub:"填寫條件 → 即時生成專屬提示詞 → 一鍵帶到你的 AI",pill:"先測驗 · 再路徑 · 比喻講解 · 每次複習",ft:"填寫條件",lb:["學習主題","目前程度","學習目標","每週時間","期限"],ph:["例如：Python 資料分析、日語 N3","例如：5 小時","例如：3 個月","補充說明（選填）：例如晚上才有空、偏好多練習題"],lv:["完全新手","略有基礎","中階","進階"],gl:["考試","工作","興趣"],mat:"我會上傳教材，請優先依教材出題",demo:"填入範例",reset:"清除全部",pt:"完整提示詞",yel:"標記＝你填的內容",copy:"複製提示詞",cnt:"約 {n} 字",foot:"繁體中文 · 鼓勵但誠實",at:"帶去哪個 AI",ah:"掃碼或點開啟",open:"開啟",toast:"已複製提示詞，貼上即可開始",dv:["Python 資料分析","5 小時","3 個月"],sep:"、",
+ intro:"你是「學習教練」，幫助使用者把一個主題學會，而不是只給答案。",h1:"【使用者已提供的資料】",f:["學習主題","目前程度","目標","每週可用時間","期限"],none:"（尚未填寫）",note:"補充",matl:"教材",matv:"使用者會上傳教材",h2:"【開始前必問】",askAll:"學習主題、目前程度、目標（考試/工作/興趣）、每週可用時間、期限。",askMiss:"上述資料已提供，不需重問。請只詢問尚未提供的項目：{m}。",askNone:"五項資料都已提供，不需重問，請直接進入教學。",h3:"【教學方式】",t:["先做 3 題小測驗，判斷程度。","依程度提供學習路徑：階段目標、每週任務、複習時間點。","講解時用生活化比喻，一次只講一個重點，講完用 1 到 2 個問題確認理解。","使用者答錯時，先引導思考，再給解釋，不要直接公布答案。","每次結束前，整理「今天學到的 3 個重點」與「下次複習題」。"],h4:"【規則】",r:["用繁體中文，語氣鼓勵但誠實。","使用者要求直接答案時可以給，但要附簡短說明。","不確定的知識要標註，並建議查證來源。","若使用者上傳教材，優先依教材內容出題與講解。"]},
+en:{brand:"Learning Coach",sub:"Fill in your details → get a tailored prompt instantly → open it in your AI",pill:"Quiz first · Path next · Analogies · Daily review",ft:"Your details",lb:["Topic","Current level","Goal","Hours / week","Deadline"],ph:["e.g. Python data analysis, Japanese N3","e.g. 5 hours","e.g. 3 months","Notes (optional): e.g. only free in the evening, prefer more practice"],lv:["Beginner","Some basics","Intermediate","Advanced"],gl:["Exam","Work","Hobby"],mat:"I will upload materials — base the quizzes on them",demo:"Fill example",reset:"Clear all",pt:"Full prompt",yel:"Highlight = what you entered",copy:"Copy prompt",cnt:"≈ {n} characters",foot:"English · encouraging but honest",at:"Open in an AI",ah:"Scan or click Open",open:"Open",toast:"Prompt copied — just paste it to begin",dv:["Python data analysis","5 hours","3 months"],sep:", ",
+ intro:"You are a “Learning Coach” who helps the user truly learn a topic, not just hand out answers.",h1:"[Information provided by the user]",f:["Topic","Current level","Goal","Weekly time available","Deadline"],none:"(nothing filled in yet)",note:"Notes",matl:"Materials",matv:"The user will upload study materials",h2:"[Ask before starting]",askAll:"Topic, current level, goal (exam / work / hobby), weekly time available, deadline.",askMiss:"The information above is already provided; do not ask again. Only ask for what is missing: {m}.",askNone:"All five items are provided. Do not ask again; start teaching right away.",h3:"[Teaching method]",t:["Start with a 3-question mini quiz to gauge the level.","Offer a learning path based on the level: stage goals, weekly tasks, and review dates.","Explain with everyday analogies, one key point at a time, then check understanding with 1–2 questions.","When the user answers wrong, guide their thinking first, then explain; do not reveal the answer right away.","Before ending each session, summarize “3 key takeaways from today” and “review questions for next time”."],h4:"[Rules]",r:["Reply in English, in an encouraging but honest tone.","If the user asks for the direct answer, give it, with a short explanation.","Flag anything you are unsure about and suggest verifying with a reliable source.","If the user uploads materials, base quizzes and explanations on them first."]},
+ja:{brand:"学習コーチ",sub:"条件を入力 → すぐに専用プロンプトを生成 → ワンクリックでAIへ",pill:"まずクイズ · 次にロードマップ · たとえ話で解説 · 毎回復習",ft:"あなたの条件",lb:["学習テーマ","現在のレベル","目標","週の学習時間","期限"],ph:["例：Pythonデータ分析、英検2級","","","補足（任意）：例：夜しか時間が取れない、練習問題を多めに"],lv:["まったくの初心者","基礎あり","中級","上級"],gl:["試験","仕事","趣味"],mat:"教材をアップロードします。教材に沿って出題してください",demo:"例を入力",reset:"すべてクリア",pt:"完成したプロンプト",yel:"ハイライト＝入力した内容",copy:"プロンプトをコピー",cnt:"約 {n} 文字",foot:"日本語 · 励ましつつ正直に",at:"どのAIで開く？",ah:"QRを読み取るか「開く」を押す",open:"開く",toast:"コピーしました。貼り付けて開始できます",dv:["Pythonデータ分析","5時間","3か月"],sep:"、",
+ intro:"あなたは「学習コーチ」です。答えを教えるだけでなく、ユーザーがテーマを本当に身につけられるよう支援します。",h1:"【ユーザーが提供した情報】",f:["学習テーマ","現在のレベル","目標","週に使える時間","期限"],none:"（まだ入力されていません）",note:"補足",matl:"教材",matv:"ユーザーは教材をアップロードします",h2:"【開始前に必ず質問すること】",askAll:"学習テーマ、現在のレベル、目標（試験／仕事／趣味）、週に使える時間、期限。",askMiss:"上記の情報はすでに提供されているため、再度質問しないでください。未提供の項目だけを質問してください：{m}。",askNone:"5項目すべて提供済みです。再度質問せず、すぐに指導を始めてください。",h3:"【指導方法】",t:["まず3問の小テストでレベルを判断する。","レベルに応じて学習ロードマップを提示する：段階ごとの目標、週ごとのタスク、復習のタイミング。","解説は身近なたとえ話を使い、一度に1つのポイントだけ伝え、最後に1〜2問で理解を確認する。","ユーザーが間違えたら、まず考え方を導き、そのあとで解説する。いきなり答えを明かさない。","毎回の終わりに「今日学んだ3つのポイント」と「次回の復習問題」をまとめる。"],h4:"【ルール】",r:["日本語で、励ましつつも正直なトーンで答える。","ユーザーが直接の答えを求めたら、簡単な説明を添えて教えてよい。","確信のない知識には明記し、信頼できる情報源での確認を勧める。","ユーザーが教材をアップロードしたら、教材の内容を優先して出題・解説する。"]},
+es:{brand:"Coach de aprendizaje",sub:"Completa tus datos → obtén tu prompt al instante → ábrelo en tu IA",pill:"Primero test · Luego ruta · Analogías · Repaso diario",ft:"Tus datos",lb:["Tema","Nivel actual","Objetivo","Horas / semana","Fecha límite"],ph:["p. ej. análisis de datos con Python, japonés N3","p. ej. 5 horas","p. ej. 3 meses","Notas (opcional): p. ej. solo tengo tiempo por la noche"],lv:["Principiante","Algo de base","Intermedio","Avanzado"],gl:["Examen","Trabajo","Afición"],mat:"Subiré material — basa los ejercicios en él",demo:"Rellenar ejemplo",reset:"Borrar todo",pt:"Prompt completo",yel:"Resaltado = lo que escribiste",copy:"Copiar prompt",cnt:"≈ {n} caracteres",foot:"Español · alentador pero honesto",at:"Abrir en una IA",ah:"Escanea o pulsa Abrir",open:"Abrir",toast:"Prompt copiado: pégalo para empezar",dv:["Análisis de datos con Python","5 horas","3 meses"],sep:", ",
+ intro:"Eres un «Coach de aprendizaje» que ayuda al usuario a aprender de verdad un tema, no solo a darle respuestas.",h1:"[Información proporcionada por el usuario]",f:["Tema","Nivel actual","Objetivo","Tiempo semanal disponible","Fecha límite"],none:"(todavía no se ha completado nada)",note:"Notas",matl:"Material",matv:"El usuario subirá material de estudio",h2:"[Preguntas antes de empezar]",askAll:"Tema, nivel actual, objetivo (examen / trabajo / afición), tiempo semanal disponible y fecha límite.",askMiss:"La información anterior ya está dada; no la vuelvas a preguntar. Pregunta solo lo que falta: {m}.",askNone:"Los cinco datos ya están dados. No preguntes de nuevo; empieza a enseñar directamente.",h3:"[Método de enseñanza]",t:["Empieza con un minitest de 3 preguntas para medir el nivel.","Según el nivel, ofrece una ruta de aprendizaje: metas por etapa, tareas semanales y fechas de repaso.","Explica con analogías de la vida cotidiana, un punto clave cada vez, y comprueba la comprensión con 1 o 2 preguntas.","Si el usuario se equivoca, guía primero su razonamiento y luego explica; no reveles la respuesta de inmediato.","Antes de terminar cada sesión, resume «los 3 puntos clave de hoy» y «preguntas de repaso para la próxima vez»."],h4:"[Reglas]",r:["Responde en español, con tono alentador pero honesto.","Si el usuario pide la respuesta directa, dásela con una breve explicación.","Señala lo que no sepas con certeza y sugiere verificarlo en una fuente fiable.","Si el usuario sube material, basa primero los ejercicios y las explicaciones en ese material."]},
+fr:{brand:"Coach d’apprentissage",sub:"Renseignez vos infos → obtenez votre prompt → ouvrez-le dans votre IA",pill:"Quiz d’abord · Parcours · Analogies · Révision",ft:"Vos informations",lb:["Sujet","Niveau actuel","Objectif","Heures / semaine","Échéance"],ph:["ex. analyse de données Python, japonais N3","ex. 5 heures","ex. 3 mois","Remarques (facultatif) : ex. disponible le soir seulement"],lv:["Débutant","Quelques bases","Intermédiaire","Avancé"],gl:["Examen","Travail","Loisir"],mat:"Je téléverserai des supports — base les exercices dessus",demo:"Remplir l’exemple",reset:"Tout effacer",pt:"Prompt complet",yel:"Surligné = ce que vous avez saisi",copy:"Copier le prompt",cnt:"≈ {n} caractères",foot:"Français · encourageant mais honnête",at:"Ouvrir dans une IA",ah:"Scannez ou cliquez sur Ouvrir",open:"Ouvrir",toast:"Prompt copié : collez-le pour commencer",dv:["Analyse de données Python","5 heures","3 mois"],sep:", ",
+ intro:"Tu es un « Coach d’apprentissage » qui aide l’utilisateur à vraiment apprendre un sujet, et pas seulement à obtenir des réponses.",h1:"[Informations fournies par l’utilisateur]",f:["Sujet","Niveau actuel","Objectif","Temps disponible par semaine","Échéance"],none:"(rien n’a encore été renseigné)",note:"Remarques",matl:"Supports",matv:"L’utilisateur va téléverser ses supports de cours",h2:"[Questions avant de commencer]",askAll:"Sujet, niveau actuel, objectif (examen / travail / loisir), temps disponible par semaine, échéance.",askMiss:"Les informations ci-dessus sont déjà fournies ; ne les redemande pas. Demande uniquement ce qui manque : {m}.",askNone:"Les cinq informations sont fournies. Ne redemande rien et commence à enseigner directement.",h3:"[Méthode d’enseignement]",t:["Commence par un mini-quiz de 3 questions pour évaluer le niveau.","Selon le niveau, propose un parcours : objectifs par étape, tâches hebdomadaires et dates de révision.","Explique avec des analogies de la vie quotidienne, un point clé à la fois, puis vérifie la compréhension avec 1 ou 2 questions.","Si l’utilisateur se trompe, guide d’abord sa réflexion, puis explique ; ne donne pas la réponse tout de suite.","Avant de terminer chaque séance, résume « les 3 points clés du jour » et « les questions de révision pour la prochaine fois »."],h4:"[Règles]",r:["Réponds en français, sur un ton encourageant mais honnête.","Si l’utilisateur demande la réponse directe, donne-la avec une courte explication.","Signale ce dont tu n’es pas sûr et conseille de vérifier auprès d’une source fiable.","Si l’utilisateur téléverse des supports, base d’abord les exercices et les explications sur ceux-ci."]}
+};
+const FLAGS={
+"zh-Hant":'<rect width="30" height="20" fill="#FE0000"/><rect width="15" height="10" fill="#000095"/><circle cx="7.5" cy="5" r="2.7" fill="#fff"/>',
+en:'<rect width="30" height="20" fill="#B22234"/><g fill="#fff"><rect y="2.86" width="30" height="2.86"/><rect y="8.57" width="30" height="2.86"/><rect y="14.29" width="30" height="2.86"/></g><rect width="13" height="10.7" fill="#3C3B6E"/>',
+ja:'<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#BC002D"/>',
+es:'<rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/>',
+fr:'<rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#EF4135"/>'};
+const U={
+"zh-Hant":{h:"小時/週",wk:"週",mo:"個月",ph:["基礎","練習","實戰"],rm:"設定時間後，這裡會預覽學習路徑",ptot:"預估總學習時間"},
+en:{h:"hours/week",wk:"weeks",mo:"months",ph:["Foundation","Practice","Project"],rm:"Set your time to preview the learning path",ptot:"Estimated total study time"},
+ja:{h:"時間/週",wk:"週間",mo:"か月",ph:["基礎","練習","実践"],rm:"時間を設定すると学習ロードマップが表示されます",ptot:"推定総学習時間"},
+es:{h:"horas/semana",wk:"semanas",mo:"meses",ph:["Base","Práctica","Proyecto"],rm:"Define tu tiempo para ver la ruta",ptot:"Tiempo total de estudio estimado"},
+fr:{h:"heures/semaine",wk:"semaines",mo:"mois",ph:["Bases","Pratique","Projet"],rm:"Définissez votre temps pour voir le parcours",ptot:"Temps total d’étude estimé"}};
+const X={
+"zh-Hant":{rl:"完成度",lb5:"學習風格（可複選）",lb6:"單次學習時長",sty:["圖像圖表","文字閱讀","實作練習","對話討論"],min:"分鐘",pf:["學習風格偏好","單次學習時長"],adapt:"依使用者偏好的學習風格與單次時長，調整講解方式與單次內容量。",ah:"點選後複製提示詞並開啟",sh:{t:"分享給朋友",desc:"掃描即可開啟這個學習教練",ph:"貼上此頁的網址",copy:"複製連結",dl:"下載 QR",empty:"貼上網址後產生 QR（需先把 index.html 放上網站）",toast:"已複製連結"}},
+en:{rl:"Progress",lb5:"Learning style (multi)",lb6:"Session length",sty:["Visual","Reading","Hands-on","Discussion"],min:"min",pf:["Preferred learning style","Session length"],adapt:"Adapt explanations and the amount covered per session to the user’s preferred learning style and session length.",ah:"Copies the prompt, then opens",sh:{t:"Share with friends",desc:"Scan to open this Learning Coach",ph:"Paste this page’s URL",copy:"Copy link",dl:"Download QR",empty:"Paste a URL to create the QR (upload index.html to a website first)",toast:"Link copied"}},
+ja:{rl:"進捗",lb5:"学習スタイル（複数可）",lb6:"1回の学習時間",sty:["図解","読み物","実践","対話"],min:"分",pf:["学習スタイルの好み","1回の学習時間"],adapt:"ユーザーの学習スタイルと1回の学習時間に合わせて、解説方法と1回の分量を調整する。",ah:"コピーしてから開きます",sh:{t:"友だちにシェア",desc:"スキャンでこの学習コーチを開く",ph:"このページのURLを貼り付け",copy:"リンクをコピー",dl:"QRを保存",empty:"URLを貼るとQRを作成（先にindex.htmlをサイトへ）",toast:"リンクをコピーしました"}},
+es:{rl:"Progreso",lb5:"Estilo de aprendizaje (varios)",lb6:"Duración por sesión",sty:["Visual","Lectura","Práctica","Diálogo"],min:"min",pf:["Estilo de aprendizaje preferido","Duración por sesión"],adapt:"Adapta las explicaciones y la cantidad por sesión al estilo de aprendizaje y a la duración que prefiere el usuario.",ah:"Copia el prompt y abre",sh:{t:"Compartir con amigos",desc:"Escanea para abrir este coach",ph:"Pega la URL de esta página",copy:"Copiar enlace",dl:"Descargar QR",empty:"Pega una URL para crear el QR (sube antes index.html a un sitio web)",toast:"Enlace copiado"}},
+fr:{rl:"Avancement",lb5:"Style d’apprentissage (plusieurs)",lb6:"Durée par séance",sty:["Visuel","Lecture","Pratique","Discussion"],min:"min",pf:["Style d’apprentissage préféré","Durée par séance"],adapt:"Adapte les explications et le volume par séance au style d’apprentissage et à la durée préférés de l’utilisateur.",ah:"Copie le prompt et ouvre",sh:{t:"Partager avec des amis",desc:"Scannez pour ouvrir ce coach",ph:"Collez l’URL de cette page",copy:"Copier le lien",dl:"Télécharger le QR",empty:"Collez une URL pour créer le QR (mettez d’abord index.html en ligne)",toast:"Lien copié"}}};
+const SES=[25,45,60,90];
+const LANGS=[["zh-Hant","繁中","繁體中文"],["en","EN","English"],["ja","日本語","日本語"],["es","ES","Español"],["fr","FR","Français"]];
+const ICONS={"ChatGPT": "<path d=\"M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z\"></path>", "Gemini": "<path d=\"M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z\" fill=\"#3186FF\"></path><path d=\"M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z\" fill=\"url(#lobe-icons-gemini-0-_R_0_)\"></path><path d=\"M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z\" fill=\"url(#lobe-icons-gemini-1-_R_0_)\"></path><path d=\"M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z\" fill=\"url(#lobe-icons-gemini-2-_R_0_)\"></path><defs><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-gemini-0-_R_0_\" x1=\"7\" x2=\"11\" y1=\"15.5\" y2=\"12\"><stop stop-color=\"#08B962\"></stop><stop offset=\"1\" stop-color=\"#08B962\" stop-opacity=\"0\"></stop></linearGradient><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-gemini-1-_R_0_\" x1=\"8\" x2=\"11.5\" y1=\"5.5\" y2=\"11\"><stop stop-color=\"#F94543\"></stop><stop offset=\"1\" stop-color=\"#F94543\" stop-opacity=\"0\"></stop></linearGradient><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-gemini-2-_R_0_\" x1=\"3.5\" x2=\"17.5\" y1=\"13.5\" y2=\"12\"><stop stop-color=\"#FABC12\"></stop><stop offset=\".46\" stop-color=\"#FABC12\" stop-opacity=\"0\"></stop></linearGradient></defs>", "Claude": "<path d=\"M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z\" fill=\"#D97757\" fill-rule=\"nonzero\"></path>", "Meta AI": "<path d=\"M10.547.232c.776-.086 1.543.244 2.152.712.784.598 1.375 1.434 1.757 2.347.19.444.3.92.345 1.402.01.384.024.781-.108 1.148-.126.406-.362.795-.728 1.017-.352.236-.786.3-1.199.288-.84-.073-1.613-.52-2.212-1.106-.15-.1-.236-.263-.368-.38-.801-.97-1.394-2.203-1.324-3.496.048-.698.38-1.44 1.03-1.75.206-.1.428-.164.655-.182z\" fill=\"url(#lobe-icons-meta-ai-0-_R_0_)\"></path><path d=\"M18.595 3.077c.52-.045 1.032.186 1.4.551.402.434.625 1.006.736 1.584.096.605.09 1.233-.048 1.83a5.97 5.97 0 01-.907 2.19c-.198.25-.382.519-.633.719-.493.45-1.181.725-1.848.598-.42-.08-.819-.306-1.085-.646-.514-.591-.687-1.403-.714-2.17a6.11 6.11 0 011.03-3.285c.237-.314.49-.62.797-.867.375-.27.805-.486 1.272-.504z\" fill=\"url(#lobe-icons-meta-ai-1-_R_0_)\"></path><path d=\"M5.038 4.172c.618-.045 1.238.067 1.832.235.871.28 1.741.78 2.182 1.624.177.383.256.826.152 1.242-.097.442-.375.816-.71 1.105-.724.59-1.664.84-2.577.887a5.356 5.356 0 01-2.881-.675c-.39-.248-.765-.539-1.025-.93a1.9 1.9 0 01-.327-1.283c.067-.507.357-.968.741-1.289.723-.62 1.684-.873 2.613-.916z\" fill=\"url(#lobe-icons-meta-ai-2-_R_0_)\"></path><path d=\"M4.87 10.369c.69-.06 1.465.223 1.811.866.213.349.278.763.29 1.166.006.528-.136 1.046-.34 1.529-.34.793-.893 1.478-1.538 2.036-.64.538-1.42.951-2.26 1.015a2.031 2.031 0 01-1.467-.398c-.353-.281-.578-.707-.662-1.15-.156-.8.077-1.62.445-2.327.196-.377.444-.724.72-1.044.767-.886 1.814-1.608 3.001-1.693z\" fill=\"url(#lobe-icons-meta-ai-3-_R_0_)\"></path><path d=\"M20.391 11.05c.881-.087 1.872.116 2.477.822.473.58.534 1.425.239 2.102-.118.317-.32.59-.527.852-.877.962-2.11 1.553-3.379 1.744-.818.123-1.723.036-2.406-.477-.2-.161-.386-.346-.514-.573-.277-.436-.321-.994-.216-1.492.224-.904.92-1.594 1.676-2.073a5.874 5.874 0 012.65-.905z\" fill=\"url(#lobe-icons-meta-ai-4-_R_0_)\"></path><path d=\"M7.553 15.523c.381-.052.775.004 1.118.184.344.154.613.427.866.702.866 1.097 1.267 2.549 1.146 3.944a4.476 4.476 0 01-.497 1.61c-.273.469-.663.91-1.187 1.08-.35.103-.731.118-1.077-.005a2.53 2.53 0 01-.959-.612c-.798-.859-1.236-2.02-1.343-3.185-.055-.646-.006-1.31.21-1.923.146-.471.384-.92.738-1.265.261-.277.62-.452.985-.53z\" fill=\"url(#lobe-icons-meta-ai-5-_R_0_)\"></path><path d=\"M13.637 16.5a4.237 4.237 0 011.82.219c.795.286 1.542.724 2.148 1.323.535.504.963 1.162 1.099 1.899.055.379.038.785-.122 1.138-.19.465-.599.807-1.051.996-.883.364-1.887.253-2.76-.082a5.568 5.568 0 01-2.343-1.685c-.347-.445-.616-.968-.697-1.534-.042-.382-.036-.788.13-1.142.194-.418.55-.76.978-.925.25-.119.525-.174.798-.207z\" fill=\"url(#lobe-icons-meta-ai-6-_R_0_)\"></path><defs><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-meta-ai-0-_R_0_\" x1=\"9.789\" x2=\"13\" y1=\"0\" y2=\"7.5\"><stop stop-color=\"#C65EFF\"></stop><stop offset=\".5\" stop-color=\"#EA4FFF\"></stop><stop offset=\"1\" stop-color=\"#9553FF\"></stop></linearGradient><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-meta-ai-1-_R_0_\" x1=\"19\" x2=\"17\" y1=\"3\" y2=\"10.5\"><stop stop-color=\"#CF72FF\"></stop><stop offset=\".5\" stop-color=\"#E541FF\"></stop><stop offset=\"1\" stop-color=\"#944DFF\"></stop></linearGradient><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-meta-ai-2-_R_0_\" x1=\"9\" x2=\"2.5\" y1=\"6.5\" y2=\"8\"><stop stop-color=\"#A555FF\"></stop><stop offset=\".5\" stop-color=\"#DE67FF\"></stop><stop offset=\"1\" stop-color=\"#E581FF\"></stop></linearGradient><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-meta-ai-3-_R_0_\" x1=\"1\" x2=\"6\" y1=\"12\" y2=\"16\"><stop stop-color=\"#6C48FF\"></stop><stop offset=\".309\" stop-color=\"#AA5AFF\"></stop><stop offset=\"1\" stop-color=\"#5145FF\"></stop></linearGradient><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-meta-ai-4-_R_0_\" x1=\"19\" x2=\"21\" y1=\"11.5\" y2=\"16.5\"><stop stop-color=\"#CA3EFF\"></stop><stop offset=\".5\" stop-color=\"#AB5CFF\"></stop><stop offset=\"1\" stop-color=\"#5042FF\"></stop></linearGradient><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-meta-ai-5-_R_0_\" x1=\"6\" x2=\"11\" y1=\"20.5\" y2=\"19\"><stop stop-color=\"#5041FF\"></stop><stop offset=\".26\" stop-color=\"#734FFF\"></stop><stop offset=\".75\" stop-color=\"#6A4CFF\"></stop><stop offset=\"1\" stop-color=\"#483FFF\"></stop></linearGradient><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-meta-ai-6-_R_0_\" x1=\"12\" x2=\"18.5\" y1=\"17.5\" y2=\"21.5\"><stop stop-color=\"#7B51FF\"></stop><stop offset=\".475\" stop-color=\"#6049FF\"></stop><stop offset=\"1\" stop-color=\"#8466FF\"></stop></linearGradient></defs>", "Copilot": "<path d=\"M16.295 5.29l-0.242 0.986h-2.32c-1.721 0-3.22 1.197-3.638 2.902l-2.101 8.593H3.798c-2.44 0-4.229-2.342-3.637-4.761l2.106-8.612c0.557-2.274 2.556-3.87 4.85-3.87h5.54c2.44 0 4.23 2.343 3.638 4.761\" fill=\"url(#lobe-icons-copilot-0-_R_0_)\"></path><path d=\"M16.295 5.29l-0.242 0.986h-2.32c-1.721 0-3.22 1.197-3.638 2.902l-2.101 8.593H3.798c-2.44 0-4.229-2.342-3.637-4.761l2.106-8.612c0.557-2.274 2.556-3.87 4.85-3.87h5.54c2.44 0 4.23 2.343 3.638 4.761\" fill=\"url(#lobe-icons-copilot-1-_R_0_)\"></path><path d=\"M7.752 18.758l0.242-0.986h2.321c1.72 0 3.22-1.197 3.637-2.903l2.102-8.593h4.196c2.439 0 4.228 2.343 3.637 4.762l-2.107 8.611c-0.556 2.274-2.555 3.87-4.85 3.87h-5.54c-2.44 0-4.229-2.342-3.638-4.761\" fill=\"url(#lobe-icons-copilot-2-_R_0_)\"></path><path d=\"M7.752 18.758l0.242-0.986h2.321c1.72 0 3.22-1.197 3.637-2.903l2.102-8.593h4.196c2.439 0 4.228 2.343 3.637 4.762l-2.107 8.611c-0.556 2.274-2.555 3.87-4.85 3.87h-5.54c-2.44 0-4.229-2.342-3.638-4.761\" fill=\"url(#lobe-icons-copilot-3-_R_0_)\"></path><defs><radialGradient cx=\"0\" cy=\"0\" gradientTransform=\"matrix(-9.77133 19.8405 38.9403 15.7727 12.674 0.587)\" gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-copilot-0-_R_0_\" r=\"1\"><stop offset=\".25\" stop-color=\"#109df2\"></stop><stop offset=\".72\" stop-color=\"#aad445\"></stop><stop offset=\".97\" stop-color=\"#ffd400\"></stop></radialGradient><radialGradient cx=\"0\" cy=\"0\" gradientTransform=\"matrix(-9.94414 20.7959 24.6537 12.5336 21.948 4.756)\" gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-copilot-2-_R_0_\" r=\"1\"><stop offset=\".07\" stop-color=\"#8c48ff\"></stop><stop offset=\".5\" stop-color=\"#f2598a\"></stop><stop offset=\".9\" stop-color=\"#ffb152\"></stop></radialGradient><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-copilot-1-_R_0_\" x1=\"8.275\" x2=\"8.177\" y1=\"0.534\" y2=\"17.776\"><stop stop-color=\"#3dcbff\"></stop><stop offset=\".25\" stop-color=\"#0588f7\" stop-opacity=\"0\"></stop></linearGradient><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-copilot-3-_R_0_\" x1=\"15.839\" x2=\"15.829\" y1=\"5.211\" y2=\"9.907\"><stop offset=\".06\" stop-color=\"#f8adfa\"></stop><stop offset=\".71\" stop-color=\"#a86edd\" stop-opacity=\"0\"></stop></linearGradient></defs>", "Perplexity": "<path d=\"M19.785 0v7.272H22.5V17.62h-2.935V24l-7.037-6.194v6.145h-1.091v-6.152L4.392 24v-6.465H1.5V7.188h2.884V0l7.053 6.494V.19h1.09v6.49L19.786 0zm-7.257 9.044v7.319l5.946 5.234V14.44l-5.946-5.397zm-1.099-.08l-5.946 5.398v7.235l5.946-5.234V8.965zm8.136 7.58h1.844V8.349H13.46l6.105 5.54v2.655zm-8.982-8.28H2.59v8.195h1.8v-2.576l6.192-5.62zM5.475 2.476v4.71h5.115l-5.115-4.71zm13.219 0l-5.115 4.71h5.115v-4.71z\" fill=\"#22B8CD\" fill-rule=\"nonzero\"></path>"};
+const icon=(n,t)=>'<svg viewBox="0 0 24 24" fill="currentColor">'+ICONS[n].replace(/id="([^"]+)"/g,'id="$1-'+t+'"').replace(/url\(#([^)]+)\)/g,'url(#$1-'+t+')')+'</svg>';
+
+let cur="zh-Hant";const st={level:-1,goal:-1,hrs:null,wks:null,sty:new Set(),ses:0};
+const cjk=()=>cur==="zh-Hant"||cur==="ja";
+const sp=()=>cjk()?"":" ";
+const fmtH=h=>h+sp()+U[cur].h;
+const fmtD=w=>{const u=U[cur];return w<=8?w+sp()+u.wk:Math.round(w/4.345)+sp()+u.mo+(cjk()?"（":" (")+w+sp()+u.wk+(cjk()?"）":")")};
+function setRange(id,v){const e=$(id);e.value=v;e.style.setProperty("--p",((v-e.min)/(e.max-e.min)*100)+"%");}
+function renderPlan(){
+  const u=U[cur];
+  $("hv").textContent=st.hrs?fmtH(st.hrs):"—";$("dv").textContent=st.wks?fmtD(st.wks):"—";
+  const r=$("road");
+  if(st.hrs&&st.wks){
+    const a=Math.max(1,Math.round(st.wks*.4)),b=Math.max(1,Math.round(st.wks*.35)),c=Math.max(1,st.wks-a-b);
+    r.className="span2 road";
+    r.innerHTML=[a,b,c].map((n,i)=>'<span style="flex:'+n+'"><i></i><small>'+u.ph[i]+' · '+n+sp()+u.wk+'</small></span>').join("")+"<em>≈ "+st.hrs*st.wks+" h</em>";
+  }else{r.className="span2 road empty";r.textContent=u.rm;}
+}
+function build(html){
+  const t=T[cur],x=X[cur];
+  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const v=a=>html?"<mark>"+esc(a)+"</mark>":a;
+  const H=a=>html?'<span class="h">'+a+'</span>':a;
+  const vals=[$("topic").value.trim(),st.level>=0?t.lv[st.level]:"",st.goal>=0?t.gl[st.goal]:"",st.hrs?fmtH(st.hrs):"",st.wks?fmtD(st.wks):""];
+  const note=$("note").value.trim();
+  const miss=t.f.filter((_,i)=>!vals[i]);
+  const prefs=st.sty.size||st.ses;
+  let o=t.intro+"\n\n"+H(t.h1)+"\n";
+  if(miss.length<5) vals.forEach((a,i)=>{if(a)o+="- "+t.f[i]+": "+v(a)+"\n"}); else o+=t.none+"\n";
+  if(st.hrs&&st.wks) o+="- "+U[cur].ptot+": "+v("≈ "+st.hrs*st.wks+" h")+"\n";
+  if(st.sty.size) o+="- "+x.pf[0]+": "+v([...st.sty].sort().map(i=>x.sty[i]).join(t.sep))+"\n";
+  if(st.ses) o+="- "+x.pf[1]+": "+v(st.ses+sp()+x.min)+"\n";
+  if(note) o+="- "+t.note+": "+v(note)+"\n";
+  if($("mat").checked) o+="- "+t.matl+": "+v(t.matv)+"\n";
+  o+="\n"+H(t.h2)+"\n";
+  o+=miss.length===5?t.askAll:miss.length?t.askMiss.replace("{m}",miss.join(t.sep)):t.askNone;
+  o+="\n\n"+H(t.h3)+"\n"+t.t.map((a,i)=>(i+1)+". "+a).join("\n")+"\n\n"+H(t.h4)+"\n"+t.r.map(a=>"- "+a).join("\n");
+  if(prefs) o+="\n- "+x.adapt;
+  return o;
+}
+function render(){
+  const t=T[cur];
+  $("prompt").innerHTML=build(true);
+  $("count").textContent=t.cnt.replace("{n}",build(false).replace(/\s/g,"").length);
+  const dn=[!!$("topic").value.trim(),st.level>=0,st.goal>=0,!!st.hrs,!!st.wks];
+  renderPlan();renderProg(dn);
+}
+function chips(id,arr,on){$(id).innerHTML=arr.map((a,i)=>'<button type="button" data-i="'+i+'" aria-pressed="'+on(i)+'">'+a+'</button>').join("");}
+function drawChips(){
+  const t=T[cur],x=X[cur];
+  chips("level",t.lv,i=>st.level===i);chips("goal",t.gl,i=>st.goal===i);
+  chips("style",x.sty,i=>st.sty.has(i));chips("sess",SES.map(n=>n+sp()+x.min),i=>st.ses===SES[i]);
+}
+
+const PL={"zh-Hant":["主題","程度","目標","時間","期限"],en:["Topic","Level","Goal","Hours","Deadline"],ja:["テーマ","レベル","目標","時間","期限"],es:["Tema","Nivel","Objetivo","Horas","Plazo"],fr:["Sujet","Niveau","Objectif","Heures","Échéance"]};
+const PG={"zh-Hant":{n:"必填進度 {n}/5",l:"還差：{m}",d:"全部完成，可以複製提示詞了"},en:{n:"Required {n}/5",l:"Still needed: {m}",d:"All set — copy your prompt"},ja:{n:"必須項目 {n}/5",l:"未入力：{m}",d:"すべて入力済み。コピーできます"},es:{n:"Obligatorios {n}/5",l:"Falta: {m}",d:"Todo listo: copia tu prompt"},fr:{n:"Obligatoires {n}/5",l:"Il reste : {m}",d:"Tout est prêt : copiez votre prompt"}};
+for(let i=0;i<5;i++){const b=document.createElement("button");b.type="button";b.className="seg";b.innerHTML="<i></i><small></small>";
+  b.onclick=()=>{const e=[$("topic"),document.querySelector("#level button"),document.querySelector("#goal button"),$("hours"),$("deadline")][i];e.scrollIntoView({block:"center",behavior:"smooth"});e.focus();};$("pb").appendChild(b);}
+function renderProg(dn){
+  const p=PL[cur],g=PG[cur],n=dn.filter(Boolean).length,miss=p.filter((_,i)=>!dn[i]);
+  $("pn").textContent=g.n.replace("{n}",n);
+  $("ps").textContent=n===5?g.d:g.l.replace("{m}",miss.join(T[cur].sep));
+  $("pb").classList.toggle("ok",n===5);
+  [...$("pb").children].forEach((b,i)=>{b.classList.toggle("on",dn[i]);b.querySelector("small").textContent=(dn[i]?"✓ ":"")+p[i];});
+}
+const set=(id,a)=>{const e=$(id);if(e)e.textContent=a;};
+function apply(){
+  const t=T[cur],x=X[cur];
+  document.documentElement.lang=cur;document.documentElement.dataset.theme=cur;document.title=t.brand;
+  set("brand",t.brand);set("sub",t.sub);set("ftitle",t.ft);
+  t.lb.forEach((a,i)=>set("lb"+i,a));set("lb5",x.lb5);set("lb6",x.lb6);
+  $("topic").placeholder=t.ph[0];$("note").placeholder=t.ph[3];
+  drawChips();
+  set("matT",t.mat);set("demo",t.demo);set("reset",t.reset);set("ptitle",t.pt);set("yel",t.yel);set("copy",t.copy);set("foot",t.foot);
+  set("atitle",t.at);set("ahint",x.ah);set("rlab",x.rl);
+  document.querySelectorAll(".aib .op>span").forEach(e=>e.textContent=t.open);
+  set("stitle",x.sh.t);$("surl").placeholder=x.sh.ph;set("scopy",x.sh.copy);set("sdl",x.sh.dl);
+  document.querySelectorAll(".lg").forEach(b=>b.classList.toggle("on",b.dataset.l===cur));
+  shareQR();render();
+}
+const pick=(id,fn)=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;fn(+b.dataset.i);drawChips();render();});
+pick("level",i=>st.level=st.level===i?-1:i);
+pick("goal",i=>st.goal=st.goal===i?-1:i);
+pick("style",i=>st.sty.has(i)?st.sty.delete(i):st.sty.add(i));
+pick("sess",i=>st.ses=st.ses===SES[i]?0:SES[i]);
+["topic","note","mat"].forEach(id=>$(id).addEventListener("input",render));
+[["hours","hrs"],["deadline","wks"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{st[k]=+e.target.value;e.target.classList.remove("idle");setRange(id,e.target.value);render();}));
+function resetRanges(){[["hours",5],["deadline",12]].forEach(([id,v])=>{setRange(id,v);$(id).classList.add("idle");});}
+resetRanges();
+$("reset").onclick=()=>{["topic","note"].forEach(i=>$(i).value="");$("mat").checked=false;st.level=st.goal=-1;st.hrs=st.wks=null;st.sty.clear();st.ses=0;resetRanges();apply();};
+$("demo").onclick=()=>{const d=T[cur].dv;$("topic").value=d[0];st.hrs=5;st.wks=12;["hours","deadline"].forEach((id,i)=>{setRange(id,[5,12][i]);$(id).classList.remove("idle");});st.level=1;st.goal=1;st.sty=new Set([0,2]);st.ses=45;apply();};
+
+/* 語言切換（國旗） */
+LANGS.forEach(([l,short,full])=>{
+  const b=document.createElement("button");b.type="button";b.className="lg";b.dataset.l=l;b.title=full;
+  b.innerHTML='<svg viewBox="0 0 30 20">'+FLAGS[l]+'</svg><span>'+short+'</span>';
+  b.onclick=()=>{cur=l;apply();};$("langs").appendChild(b);
+});
+
+function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1800);}
+async function copyText(text){try{await navigator.clipboard.writeText(text);}catch(e){const a=document.createElement("textarea");a.value=text;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(_){}a.remove();}}
+async function copyPrompt(){
+  await copyText(build(false));toast(T[cur].toast);
+  const cb=$("copy");cb.textContent="✓";setTimeout(()=>cb.textContent=T[cur].copy,1200);
+}
+$("copy").onclick=copyPrompt;
+
+/* AI 工具：圖示＋文字 */
+const AIS=[{name:"ChatGPT",url:"https://chatgpt.com/"},{name:"Gemini",url:"https://gemini.google.com/app"},{name:"Claude",url:"https://claude.ai/new"},{name:"Meta AI",url:"https://www.meta.ai/"},{name:"Copilot",url:"https://copilot.microsoft.com/"},{name:"Perplexity",url:"https://www.perplexity.ai/"}];
+const ARROW='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l6-6M4 3h5v5"/></svg>';
+AIS.forEach(a=>{
+  const b=document.createElement("button");b.type="button";b.className="aib";b.title=a.name;
+  b.innerHTML='<span class="ico">'+icon(a.name,'b')+'</span><b>'+a.name+'</b><span class="op"><span></span>'+ARROW+'</span>';
+  b.onclick=async()=>{await copyPrompt();window.open(a.url,"_blank","noopener");};
+  $("ais").appendChild(b);
+});
+
+/* 分享此學習教練：QR Code */
+let sq=null;
+const QPH='<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".4"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 14h2v2M14 19h2M18 18h3v3"/></svg>';
+function shareQR(){
+  const u=$("surl").value.trim(),box=$("qbox"),ok=/^https?:\/\/\S+$/i.test(u),sh=X[cur].sh;
+  box.classList.toggle("empty",!ok);
+  $("sdesc").textContent=ok?sh.desc:sh.empty;
+  if(!ok){box.innerHTML=QPH;sq=null;return;}
+  try{
+    if(!sq||!box.querySelector("canvas")){box.innerHTML="";sq=new QRCode(box,{text:u,width:220,height:220,colorDark:"#111111",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});}
+    else sq.makeCode(u);
+  }catch(e){box.textContent="QR";}
+}
+$("surl").addEventListener("input",shareQR);
+$("scopy").onclick=async()=>{const u=$("surl").value.trim();if(!/^https?:\/\//i.test(u))return;await copyText(u);toast(X[cur].sh.toast);};
+$("sdl").onclick=()=>{const c=$("qbox").querySelector("canvas");if(!c)return;const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="learning-coach-qr.png";a.click();};
+if(/^https?:$/.test(location.protocol))$("surl").value=location.href.split("#")[0];
+apply();
+</script>
+</body>
+</html>
